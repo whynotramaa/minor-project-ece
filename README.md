@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbya
 
-## Getting Started
+Orbya is an end-to-end travel package platform built with Next.js and Convex.
 
-First, run the development server:
+## Phase 0 Baseline
+
+The repository includes a foundation baseline for local development and CI:
+
+- TypeScript strict mode via `tsconfig.json`.
+- Linting, typecheck, formatting, and build scripts.
+- Convex schema and auth config stubs.
+- Environment variable contract with `.env.example`.
+- Observability placeholders via `instrumentation.ts`.
+- CI workflow for lint, typecheck, and build.
+
+## Auth Reliability Target (Phase 1)
+
+- Auth success-rate target: `>= 99%` across login/register/logout attempts.
+- Runtime measurement is emitted via `recordAuthAttempt` in `lib/observability/index.ts`.
+
+## Project Structure
+
+- `app/`: Next.js application routes.
+- `convex/`: Convex schema and backend functions.
+- `components/`: Shared UI components.
+- `features/`: Feature-level modules.
+- `lib/`: Utilities, environment validation, and observability setup.
+- `types/`: Shared TypeScript domain types.
+
+## Requirements
+
+- Node.js 20+
+- npm 10+
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create your local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Fill required values in `.env.local`.
+
+4. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Required server variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `BETTER_AUTH_SECRET`
+- `BETTER_AUTH_URL`
 
-## Learn More
+Required public variables:
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_CONVEX_URL`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Optional baseline placeholders:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_CONVEX_SITE_URL`
+- `AUTH_REQUIRE_EMAIL_VERIFICATION`
+- `NEXT_PUBLIC_AUTH_EMAIL_VERIFICATION_REQUIRED`
+- `NEXT_PUBLIC_POSTHOG_KEY`
+- `NEXT_PUBLIC_POSTHOG_HOST`
+- `SENTRY_DSN`
 
-## Deploy on Vercel
+## Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev`: Start local development server.
+- `npm run lint`: Run ESLint.
+- `npm run typecheck`: Run TypeScript checks.
+- `npm run format`: Format files with Prettier.
+- `npm run format:check`: Validate formatting.
+- `npm run build`: Create production build.
+- `npm run ci:check`: Run lint + typecheck + build.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Convex Baseline
+
+- `convex/schema.ts` defines the initial `users` table and indexes.
+- `convex/auth.config.ts` is prepared for JWT provider configuration.
+- `convex/health.ts` contains simple health queries.
+
+## CI
+
+GitHub Actions workflow at `.github/workflows/ci.yml` runs:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm run typecheck`
+4. `npm run build`
